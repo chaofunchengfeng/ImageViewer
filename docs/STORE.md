@@ -1,4 +1,6 @@
-# Chrome 应用商店发布资料 · Chrome Web Store
+# 扩展商店发布资料 · Store listings
+
+**商店页面 · Store pages**　[Chrome Web Store](https://chromewebstore.google.com/detail/odjlmhfelhkmicanbifammbdhdimhkam) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/noapnpoahahemcmojhiimbppglfdbdnm)
 
 [项目仓库](https://github.com/chaofunchengfeng/ImageViewer) · [问题反馈](https://github.com/chaofunchengfeng/ImageViewer/issues) · [隐私政策公开地址](https://github.com/chaofunchengfeng/ImageViewer/blob/main/docs/PRIVACY.md)
 
@@ -49,10 +51,42 @@
 ## 上传前检查
 
 1. 在 GitHub 公开仓库和[隐私政策](PRIVACY.md)，将真实可公开访问的政策页面网址填入商店后台。核对发布账号联系信息。
-2. 执行测试和 `./scripts/package.ps1`。上传 `dist/ImageViewer-1.0.0.zip`，确保清单位于 ZIP 根目录。
+2. 执行测试和 `./scripts/package.ps1`。脚本会从包内清单移除开发用的 `key`。将同一份 `dist/ImageViewer-1.0.0.zip` 分别上传至 Chrome 和 Edge 的已有商店条目，避免直接压缩源码目录。
 3. 按语言选择 1280 × 800 的[查看器](../assets/screenshots/viewer.png)、[缩略图](../assets/screenshots/minimap.png)、[快捷键](../assets/screenshots/shortcuts.png)、[设置](../assets/screenshots/settings.png)截图。英文对应文件名带 `-en` 后缀。
 4. [图标](../extension/icons/icon128.png)、[小宣传图](../assets/store/promo-440.png)和[横幅](../assets/store/promo-1400.png)已备好。发布前核对 [Chrome 商店图片指南](https://developer.chrome.com/docs/webstore/images) 和[隐私政策要求](https://developer.chrome.com/docs/webstore/program-policies/privacy)。
 5. 用已解压的发布包测试真实右键菜单、Data URL 和本地文件开关。确认说明后，由发布者提交审核。
+
+## Chrome 商店公钥
+
+Chrome 应用商店的扩展 ID 为 `odjlmhfelhkmicanbifammbdhdimhkam`。以下公钥与 [manifest.json](../extension/manifest.json) 中的 `key` 一致，用于固定 Chrome 和 Edge 的本地开发 ID。打包脚本会移除发布包中的 `key` 字段。
+
+```pem
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt7l9slf4sYXM4rEQXlIL
+BR403+TtUDICi9qj8/vme+qO0GdyvJ3lkX0Fz0w3sEejuBXsJpJKBhzQatiDzx6B
+mlKua875uTENlh62b0a0bn1zXtuVFdcIBigHAYM7jhCrhCyr+ZTqMDSf9KGnB/E5
+iNaIcpUNEZLsjxgF/TjxMpRMqQRgyMNPsmCeErUsbC0fguK8oD4N9mW/zLbH+MyT
+MUSMIYg4V0A3qywjh/lGM5JbnRsE5ahhkkeQelHxQO6UsbC2TPh+NYgjclsdAv5F
+cZLv3trgW69Ux7BTtN1bX/HelF3Zzv7WSYiDtwN8X+e2+ptUmI64JYRHrM6oO38D
+VwIDAQAB
+-----END PUBLIC KEY-----
+```
+
+## Edge 商店公钥
+
+Microsoft Edge 加载项商店的扩展 ID 为 `noapnpoahahemcmojhiimbppglfdbdnm`。以下公钥仅用于核对商店身份。本地开发仍统一使用 Chrome 公钥，发布包不包含 `key` 字段。
+
+```pem
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuXQMVXv7MiBV2DeNXRCK
+zzywhGV3HocUShhcbLxfmanxfgdx7gojpmAIrA+g4FeYYD6yzmUBOmXWAXK49Fu9
+uDmaun4/7fxVumwrbtzJiavSf2abrMZQGOhyWnfcmCnqlu67q+XSUWyi3vM6mfs+
+934XoBopGgf7Hh2qzZCILifJRxLsQqIsNyTEQBIlu0+DShu1mw5vPfaDJhtJ/qkd
+RtGLvIDrHKJgZARRQDA+cDri/6VHGSJ7pYpuSEpM7SOa2J92kK97lPT0HdFkCltx
+870S2r0eWF49XHvJYiJdGz41ISbmstIOE18yMMtZkT+yAA3d7ucAnTI+oiy2n5ik
+IwIDAQAB
+-----END PUBLIC KEY-----
+```
 
 ## English
 
@@ -85,6 +119,8 @@ Open an image link or right-click a picture and choose “View in ImageViewer”
 Image processing stays in your browser. No ads or analytics. Your browser may contact the original image host. Restricted pages and very large data URLs may be unavailable.
 
 ## Dashboard notes for the publisher
+
+The [Edge store public key](#edge-商店公钥) is for verifying the Edge listing ID only. Local development uses the [Chrome store public key](#chrome-商店公钥), and the release ZIP omits `key`.
 
 **Single purpose**　Display images in the current browser tab with interactive zoom, navigation and orientation controls.
 

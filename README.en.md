@@ -8,12 +8,22 @@ Open images in place in Chromium browsers. Zoom around the pointer, read tall sc
 
 ![The viewer showing an alpine illustration with the floating toolbar](assets/screenshots/viewer-en.png)
 
-## Install from source
+## Installation
+
+### Install from a store (recommended)
+
+- **Google Chrome** — [Install ImageViewer from the Chrome Web Store](https://chromewebstore.google.com/detail/odjlmhfelhkmicanbifammbdhdimhkam)
+- **Microsoft Edge** — [Install ImageViewer from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/noapnpoahahemcmojhiimbppglfdbdnm)
+
+### Load an unpacked extension
 
 1. Clone [this repository](https://github.com/chaofunchengfeng/ImageViewer) or extract the source archive.
 2. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
 3. Choose **Load unpacked** and select the **extension** directory containing `manifest.json`. If you downloaded the packaged ZIP, extract it and select its root instead.
-4. Reload existing tabs. For local files, enable **Allow access to file URLs** in the extension's details.
+
+### After installation
+
+Reload existing tabs. For local files, enable **Allow access to file URLs** in the extension's details.
 
 Designed for desktop Chromium 120+ with Manifest V3. No runtime packages, compilation or account are required. The UI follows the browser language, with English and Simplified Chinese translations.
 
@@ -58,6 +68,10 @@ Click the extension icon or the sliders in the viewer to open [Settings](assets/
 - No server, analytics or remote scripts. Loading an image or its thumbnail may contact the original image host.
 
 ## Development
+
+Loading `extension/` directly in Chrome or Edge uses the Chrome public key to pin the development ID to `odjlmhfelhkmicanbifammbdhdimhkam`. Use a separate browser profile to avoid conflicts with an installed copy sharing this ID.
+
+The packaging script removes `key` only from the manifest inside the shared store ZIP. Loading the extracted ZIP locally does not pin the development ID.
 
 Use Node.js 22+ for the optional tests. Playwright is a development dependency only.
 

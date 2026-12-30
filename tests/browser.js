@@ -14,6 +14,9 @@ const context = await chromium.launchPersistentContext('', {
 try {
   const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
   const base = new URL('/', worker.url()).href;
+  if (ext === path.resolve('extension')) {
+    assert.equal(new URL(base).hostname, 'odjlmhfelhkmicanbifammbdhdimhkam');
+  }
   console.log('Testing', await worker.evaluate(() => chrome.i18n.getMessage('name')));
   assert.ok(await worker.evaluate(async () => {
     await chrome.contextMenus.update('view-image', { enabled: true });
@@ -116,12 +119,11 @@ try {
   await pause(180);
   await capture('minimap');
   await page.mouse.click(1215,700);
-  await pause(100);
-  assert.doesNotMatch((await find('frame')).style, /top: 0%/);
+  await until('frame', v => v?.style && !v.style.includes('top: 0%'));
   await key('Home');
   await until('frame', v => v?.style.includes('top: 0%'));
   await drag(1215,535,1215,630);
-  assert.doesNotMatch((await find('frame')).style, /top: 0%/);
+  await until('frame', v => v?.style && !v.style.includes('top: 0%'));
   await key(']');
   await until('map-inner', v => v?.style.includes('width: 180px'));
   await key('m');

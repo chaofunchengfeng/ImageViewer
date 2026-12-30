@@ -10,10 +10,20 @@
 
 ## 安装
 
+### 从商店安装（推荐）
+
+- **Google Chrome**　[从 Chrome 应用商店安装图片查看器](https://chromewebstore.google.com/detail/odjlmhfelhkmicanbifammbdhdimhkam)
+- **Microsoft Edge**　[从 Microsoft Edge 加载项商店安装图片查看器](https://microsoftedge.microsoft.com/addons/detail/noapnpoahahemcmojhiimbppglfdbdnm)
+
+### 手动安装
+
 1. 克隆[项目仓库](https://github.com/chaofunchengfeng/ImageViewer)，或下载并解压源码。
 2. 打开 `chrome://extensions` 或 `edge://extensions`，开启**开发者模式**。
 3. 点击**加载已解压的扩展程序**，选择包含 `manifest.json` 的 **extension** 目录。如果下载的是打包好的发布 ZIP，解压后直接选择解压根目录。
-4. 刷新已打开的网页。需要查看本地图片时，在扩展详情里开启**允许访问文件网址**。
+
+### 安装后
+
+刷新已打开的网页。需要查看本地图片时，在扩展详情里开启**允许访问文件网址**。
 
 面向支持 Manifest V3 的 Chromium 120 及以上桌面浏览器。无需安装运行时依赖或编译，界面随浏览器语言切换，提供简体中文和英文。
 
@@ -58,6 +68,10 @@
 - 扩展无服务端、统计分析或远程脚本。显示图片或缩略图时，浏览器可能向原图来源请求资源。
 
 ## 开发与打包
+
+直接加载 `extension/` 时，Chrome 和 Edge 都使用源码清单中的 Chrome 公钥，开发 ID 固定为 `odjlmhfelhkmicanbifammbdhdimhkam`。建议使用独立的开发配置，避免与已安装的同 ID 商店版冲突。
+
+发布时使用打包脚本生成两个商店通用的 ZIP。脚本仅移除包内清单的 `key`，源码保持不变。解压 ZIP 进行本地测试时，开发 ID 不再固定。
 
 可选测试使用 Node.js 22 及以上版本。Playwright 仅用于开发测试。
 
