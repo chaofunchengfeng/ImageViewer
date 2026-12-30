@@ -51,7 +51,7 @@
 ## 上传前检查
 
 1. 在 GitHub 公开仓库和[隐私政策](PRIVACY.md)，将真实可公开访问的政策页面网址填入商店后台。核对发布账号联系信息。
-2. 执行测试和 `./scripts/package.ps1`。脚本会从包内清单移除开发用的 `key`。将同一份 `dist/ImageViewer-1.0.0.zip` 分别上传至 Chrome 和 Edge 的已有商店条目，避免直接压缩源码目录。
+2. 执行测试和 `./scripts/package.ps1`。脚本会从包内清单移除开发用的 `key`。将 `dist/` 目录中本次生成的同一份 ZIP 文件分别上传至 Chrome 和 Edge 的已有商店条目，避免直接压缩源码目录。
 3. 按语言选择 1280 × 800 的[查看器](../assets/screenshots/viewer.png)、[缩略图](../assets/screenshots/minimap.png)、[快捷键](../assets/screenshots/shortcuts.png)、[设置](../assets/screenshots/settings.png)截图。英文对应文件名带 `-en` 后缀。
 4. [图标](../extension/icons/icon128.png)、[小宣传图](../assets/store/promo-440.png)和[横幅](../assets/store/promo-1400.png)已备好。发布前核对 [Chrome 商店图片指南](https://developer.chrome.com/docs/webstore/images) 和[隐私政策要求](https://developer.chrome.com/docs/webstore/program-policies/privacy)。
 5. 用已解压的发布包测试真实右键菜单、Data URL 和本地文件开关。确认说明后，由发布者提交审核。

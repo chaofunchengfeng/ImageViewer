@@ -85,7 +85,7 @@ npm run test:browser -- --en
 
 允许文件网址访问后，在本地打开[测试页面](tests/fixtures/index.html)可手动体验右键菜单。自动化测试检查浏览器菜单注册，并模拟菜单发送的消息，覆盖图片直链、本地图片、导航、图像变换及设置保存。
 
-运行 `node scripts/artwork.js` 可生成图标和商店宣传图。给浏览器测试加上 `--screenshots` 可重新生成截图。在 Windows PowerShell 中运行 `./scripts/package.ps1`，即可生成仅包含扩展本体的 `dist/ImageViewer-1.0.0.zip`。
+运行 `node scripts/artwork.js` 可生成图标和商店宣传图。给浏览器测试加上 `--screenshots` 可重新生成截图。在 Windows PowerShell 中运行 `./scripts/package.ps1`，即可在 `dist/` 目录生成仅包含扩展本体的 ZIP 文件。
 
 [商店发布资料](docs/STORE.md) · [图像素材](docs/ARTWORK.md) · [更新日志](CHANGELOG.md)
 

@@ -1,19 +1,53 @@
 name: Release ImageViewer
+run-name: Release ImageViewer ${{ inputs.tag || github.ref_name }}
 
 on:
   push:
-    tags: ['v**']
+    tags: ['v*', 'v*/**']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag (e.g. v1.0.1)'
+        required: true
+        type: string
+
+concurrency:
+  group: imageviewer-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
     runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     permissions:
       contents: write
     steps:
+      - name: Validate release tag
+        shell: pwsh
+        run: |
+          if (!$env:RELEASE_TAG.StartsWith('v', [StringComparison]::Ordinal)) {
+            throw 'The release tag must start with lowercase v.'
+          }
+          git check-ref-format "refs/tags/$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid Git tag name.' }
+
       - name: Check out tagged source
         uses: actions/checkout@v6
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
+
+      - name: Verify checked-out tag
+        shell: pwsh
+        run: |
+          $Commit = git rev-parse HEAD
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $Commit -ne $env:GITHUB_SHA) {
+            throw 'The tag has moved since the push. Run the workflow again.'
+          }
+          Write-Host "Packaging $env:RELEASE_TAG at $Commit"
 
       - name: Package and validate the extension
         shell: pwsh
@@ -25,10 +59,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          $Tag = $env:GITHUB_REF_NAME
+          $Tag = $env:RELEASE_TAG
           $Version = (Get-Content extension/manifest.json -Raw | ConvertFrom-Json).version
           $Zip = "dist/ImageViewer-$Version.zip"
           if (!(Test-Path -LiteralPath $Zip -PathType Leaf)) { throw "Missing $Zip" }
+          if ($Tag -cne "v$Version") {
+            Write-Warning "Tag $Tag differs from the manifest version v$Version. Uploading $Zip."
+          }
 
           gh release view $Tag --json tagName 1>$null
           if ($LASTEXITCODE -eq 0) {

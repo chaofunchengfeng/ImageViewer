@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_name__",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt7l9slf4sYXM4rEQXlILBR403+TtUDICi9qj8/vme+qO0GdyvJ3lkX0Fz0w3sEejuBXsJpJKBhzQatiDzx6BmlKua875uTENlh62b0a0bn1zXtuVFdcIBigHAYM7jhCrhCyr+ZTqMDSf9KGnB/E5iNaIcpUNEZLsjxgF/TjxMpRMqQRgyMNPsmCeErUsbC0fguK8oD4N9mW/zLbH+MyTMUSMIYg4V0A3qywjh/lGM5JbnRsE5ahhkkeQelHxQO6UsbC2TPh+NYgjclsdAv5FcZLv3trgW69Ux7BTtN1bX/HelF3Zzv7WSYiDtwN8X+e2+ptUmI64JYRHrM6oO38DVwIDAQAB",
   "description": "__MSG_description__",
   "author": "chaofunchengfeng",

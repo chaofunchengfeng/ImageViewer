@@ -2,6 +2,16 @@
 
 [GitHub 仓库](https://github.com/chaofunchengfeng/ImageViewer)
 
+## 1.0.1
+
+- 设置页自动读取扩展清单中的版本号。
+- GitHub Actions 支持手动指定已有标签补发 ZIP。
+
+### English
+
+- The settings page now reads the version from the extension manifest.
+- GitHub Actions can publish a ZIP manually for an existing tag.
+
 ## 1.0.0
 
 - 支持自动查看图片直链、本地图片和独立 Data 图片。

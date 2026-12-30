@@ -181,6 +181,7 @@ try {
   await page.waitForSelector('select[name=toolbar] option',{state:'attached'});
   assert.deepEqual(await page.locator('nav a').evaluateAll(links => links.map(a => a.href)),
     ['https://github.com/chaofunchengfeng/ImageViewer', 'https://github.com/chaofunchengfeng/ImageViewer/issues']);
+  assert.equal(await page.locator('#version').textContent(), 'v' + JSON.parse(readFileSync(path.join(ext, 'manifest.json'), 'utf8')).version);
   await capture('settings');
   assert.equal(await page.locator('input[name=minimap]').isChecked(),true);
   assert.deepEqual(errors,[]);

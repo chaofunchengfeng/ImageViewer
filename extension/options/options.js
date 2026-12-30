@@ -1,6 +1,7 @@
 import { defaults, settings, t } from '../shared/settings.js';
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
+document.querySelector('#version').textContent = 'v' + chrome.runtime.getManifest().version;
 document.title = t('name') + ' · ' + t('settings');
 for (const item of document.querySelectorAll('[data-t]')) item.textContent = t(item.dataset.t);
 
