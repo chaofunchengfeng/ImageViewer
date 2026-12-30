@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ImageViewer</title>
+<link rel="icon" href="../icons/icon32.png">
+<link rel="stylesheet" href="options.css">
+</head><body>
+<main>
+<header><img src="../icons/icon48.png" width="48" height="48" alt=""><div><strong data-t="name"></strong><small>v1.0.0</small></div></header>
+<h1 data-t="settings"></h1>
+<form>
+<h2 data-t="appearance"></h2>
+<section>
+<label><span data-t="background"></span><div><output id="color"></output><input name="background" type="color"></div></label>
+<label><span data-t="toolbar"></span><select name="toolbar"></select></label>
+<label><span data-t="minimap"></span><input name="minimap" type="checkbox"></label>
+</section>
+<h2 data-t="navigation"></h2>
+<section>
+<label><span data-t="speed"></span><div><input name="speed" type="range" min="2" max="30" step="1"><output id="step"></output></div></label>
+<label><span data-t="doubleClick"></span><select name="doubleClick"></select></label>
+<label><span data-t="longImage"></span><select name="longImage"></select></label>
+</section>
+<footer><button type="button" data-t="restore"></button><span role="status" data-t="local"></span></footer>
+<p data-t="guide"></p>
+</form>
+<nav>
+<a href="https://github.com/chaofunchengfeng/ImageViewer" target="_blank" rel="noopener noreferrer" data-t="repository"></a>
+<a href="https://github.com/chaofunchengfeng/ImageViewer/issues" target="_blank" rel="noopener noreferrer" data-t="issues"></a>
+</nav>
+</main>
+<script type="module" src="options.js"></script></body></html>

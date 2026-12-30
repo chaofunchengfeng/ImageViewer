@@ -1,0 +1,152 @@
+{
+  "name": {
+    "message": "ImageViewer"
+  },
+  "description": {
+    "message": "Zoom, pan, flip and rotate images in your tab. Jump through long screenshots with an interactive minimap."
+  },
+  "view": {
+    "message": "View in ImageViewer"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "refresh": {
+    "message": "Allow site access and reload the page."
+  },
+  "expired": {
+    "message": "This image has expired. Reopen the original data URL."
+  },
+  "error": {
+    "message": "Could not load this image."
+  },
+  "loading": {
+    "message": "Loading image…"
+  },
+  "minus": {
+    "message": "Zoom out"
+  },
+  "plus": {
+    "message": "Zoom in"
+  },
+  "fit": {
+    "message": "Fit to window"
+  },
+  "fill": {
+    "message": "Fill window"
+  },
+  "actual": {
+    "message": "Actual size"
+  },
+  "horizontal": {
+    "message": "Flip horizontally"
+  },
+  "vertical": {
+    "message": "Flip vertically"
+  },
+  "left": {
+    "message": "Rotate left"
+  },
+  "right": {
+    "message": "Rotate right"
+  },
+  "reset": {
+    "message": "Reset view"
+  },
+  "checker": {
+    "message": "Checkerboard"
+  },
+  "fullscreen": {
+    "message": "Toggle full screen"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "help": {
+    "message": "Keyboard shortcuts"
+  },
+  "pan": {
+    "message": "Pan image"
+  },
+  "jump": {
+    "message": "Jump to start or end"
+  },
+  "minimap": {
+    "message": "Long image minimap"
+  },
+  "unavailable": {
+    "message": "Full screen unavailable"
+  },
+  "image": {
+    "message": "Image"
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "background": {
+    "message": "Background color"
+  },
+  "toolbar": {
+    "message": "Toolbar"
+  },
+  "auto": {
+    "message": "Hide after 2 seconds"
+  },
+  "always": {
+    "message": "Always visible"
+  },
+  "never": {
+    "message": "Hidden"
+  },
+  "navigation": {
+    "message": "Zoom and navigation"
+  },
+  "speed": {
+    "message": "Wheel zoom step"
+  },
+  "doubleClick": {
+    "message": "Double-click"
+  },
+  "both": {
+    "message": "Fit ↔ Fill"
+  },
+  "cycle": {
+    "message": "100% → Fit → Fill"
+  },
+  "longImage": {
+    "message": "Open long images"
+  },
+  "read": {
+    "message": "Read from start, up to 100%"
+  },
+  "width": {
+    "message": "Fit width or panorama height"
+  },
+  "restore": {
+    "message": "Restore defaults"
+  },
+  "saved": {
+    "message": "Changes saved"
+  },
+  "local": {
+    "message": "Preferences are saved on this device."
+  },
+  "guide": {
+    "message": "Press ? in the viewer for keyboard shortcuts."
+  },
+  "saveError": {
+    "message": "Could not save changes"
+  },
+  "enabled": {
+    "message": "Enabled"
+  },
+  "disabled": {
+    "message": "Disabled"
+  },
+  "repository": {
+    "message": "GitHub repository"
+  },
+  "issues": {
+    "message": "Report an issue"
+  }
+}

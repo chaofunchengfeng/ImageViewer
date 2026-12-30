@@ -1,0 +1,152 @@
+{
+  "name": {
+    "message": "图片查看器"
+  },
+  "description": {
+    "message": "在当前标签页缩放、拖动、翻转和旋转图片，使用缩略图快速浏览长截图。"
+  },
+  "view": {
+    "message": "在图片查看器中查看"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "refresh": {
+    "message": "请允许网站访问权限并刷新网页。"
+  },
+  "expired": {
+    "message": "图片已失效，请重新打开原始 data 地址。"
+  },
+  "error": {
+    "message": "无法加载这张图片。"
+  },
+  "loading": {
+    "message": "正在加载图片…"
+  },
+  "minus": {
+    "message": "缩小"
+  },
+  "plus": {
+    "message": "放大"
+  },
+  "fit": {
+    "message": "适应窗口"
+  },
+  "fill": {
+    "message": "填满窗口"
+  },
+  "actual": {
+    "message": "原始大小"
+  },
+  "horizontal": {
+    "message": "左右翻转"
+  },
+  "vertical": {
+    "message": "上下翻转"
+  },
+  "left": {
+    "message": "向左旋转"
+  },
+  "right": {
+    "message": "向右旋转"
+  },
+  "reset": {
+    "message": "重置视图"
+  },
+  "checker": {
+    "message": "棋盘格背景"
+  },
+  "fullscreen": {
+    "message": "切换全屏"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "help": {
+    "message": "快捷键"
+  },
+  "pan": {
+    "message": "移动图片"
+  },
+  "jump": {
+    "message": "跳到开头或末尾"
+  },
+  "minimap": {
+    "message": "长图缩略图"
+  },
+  "unavailable": {
+    "message": "当前页面无法全屏"
+  },
+  "image": {
+    "message": "图片"
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "background": {
+    "message": "背景颜色"
+  },
+  "toolbar": {
+    "message": "工具栏"
+  },
+  "auto": {
+    "message": "2 秒后自动隐藏"
+  },
+  "always": {
+    "message": "始终显示"
+  },
+  "never": {
+    "message": "隐藏"
+  },
+  "navigation": {
+    "message": "缩放与导航"
+  },
+  "speed": {
+    "message": "滚轮缩放步长"
+  },
+  "doubleClick": {
+    "message": "双击图片"
+  },
+  "both": {
+    "message": "适应 ↔ 填满"
+  },
+  "cycle": {
+    "message": "100% → 适应 → 填满"
+  },
+  "longImage": {
+    "message": "打开长图时"
+  },
+  "read": {
+    "message": "从开头阅读，最大为原始尺寸"
+  },
+  "width": {
+    "message": "适应宽度，横图适应高度"
+  },
+  "restore": {
+    "message": "恢复默认设置"
+  },
+  "saved": {
+    "message": "设置已保存"
+  },
+  "local": {
+    "message": "偏好设置会自动保存在此设备上。"
+  },
+  "guide": {
+    "message": "在查看器中按 ? 查看快捷键。"
+  },
+  "saveError": {
+    "message": "保存失败"
+  },
+  "enabled": {
+    "message": "开启"
+  },
+  "disabled": {
+    "message": "关闭"
+  },
+  "repository": {
+    "message": "GitHub 仓库"
+  },
+  "issues": {
+    "message": "问题反馈"
+  }
+}

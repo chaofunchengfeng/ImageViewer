@@ -1,0 +1,39 @@
+:root { color-scheme: dark; background: #13151b; color: #eff3fb; font: 15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif; }
+body { margin: 0; }
+main { max-width: 630px; margin: 6vh auto; padding: 0 22px; }
+header, label, footer, div { display: flex; align-items: center; gap: 14px; }
+header { font-size: 18px; }
+small, footer, p, output { color: #abb5c8; font-size: 13px; }
+h1 { font-size: 32px; font-weight: 600; margin: 24px 0; }
+h2 { color: #acccff; font-size: 14px; font-weight: 600; margin: 23px 0 9px; }
+section { padding: 0 20px; background: #20232b; border-radius: 16px; border: 1px solid #ffffff14; }
+label, footer { justify-content: space-between; }
+label { min-height: 62px; flex-wrap: wrap; }
+label + label { border-top: 1px solid #ffffff12; }
+label > span { font-weight: 500; }
+input, select, button { cursor: pointer; font: inherit; accent-color: #83b7ff; }
+select, button { border: 1px solid #ffffff25; background: #2d313c; border-radius: 8px; color: inherit; padding: 7px 11px; font-size: 14px; max-width: 100%; }
+button { color: #eef5ff; }
+select:hover, button:hover { background: #393e4a; }
+input[type=range] { width: min(32vw, 170px); }
+input[type=checkbox] { appearance: none; width: 38px; border-radius: 12px; background: #61697b; padding: 3px; }
+input[type=checkbox]:checked { background: #347bef; }
+input[type=checkbox]::before { display: block; content: ""; background: white; width: 16px; height: 16px; border-radius: 50%; }
+input[type=checkbox]:checked::before { transform: translateX(16px); }
+input[type=color] { border: 1px solid #fff5; width: 42px; height: 30px; border-radius: 7px; padding: 0; overflow: hidden; }
+input::-webkit-color-swatch-wrapper { padding: 0; }
+input::-webkit-color-swatch { border: none; }
+output { min-width: 32px; font-variant-numeric: tabular-nums; }
+footer { margin-top: 24px; }
+p { text-align: center; margin: 18px 0 6px; }
+nav { display: flex; justify-content: center; gap: 18px; font-size: 14px; }
+nav a { color: #acccff; text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+nav a[data-t="repository"] { display: inline-flex; align-items: center; gap: 6px; }
+nav a[data-t="repository"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("github.svg") center / contain no-repeat;
+}
