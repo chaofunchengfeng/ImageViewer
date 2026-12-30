@@ -1,0 +1,38 @@
+name: Release ImageViewer
+
+on:
+  push:
+    tags: ['v**']
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Package and validate the extension
+        shell: pwsh
+        run: ./scripts/package.ps1
+
+      - name: Publish to GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $Tag = $env:GITHUB_REF_NAME
+          $Version = (Get-Content extension/manifest.json -Raw | ConvertFrom-Json).version
+          $Zip = "dist/ImageViewer-$Version.zip"
+          if (!(Test-Path -LiteralPath $Zip -PathType Leaf)) { throw "Missing $Zip" }
+
+          gh release view $Tag --json tagName 1>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $Tag $Zip --clobber
+          } else {
+            gh release create $Tag $Zip --verify-tag --title "ImageViewer $Tag" --generate-notes
+          }
