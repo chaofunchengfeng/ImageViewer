@@ -140,7 +140,8 @@ try {
   // Trigger the same message that the native context menu sends to the top frame.
   await worker.evaluate(async src => {
     const [tab] = await chrome.tabs.query({ active:true, currentWindow:true });
-    await chrome.tabs.sendMessage(tab.id, {type:'view',src}, {frameId:0});
+    const handled = await chrome.tabs.sendMessage(tab.id, {type:'view',src}, {frameId:0});
+    if (handled !== true) throw Error('Missing in-page viewer acknowledgement');
   }, src);
   await ready();
   await page.mouse.wheel(0,-100);

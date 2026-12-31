@@ -63,7 +63,8 @@ Click the extension icon or the sliders in the viewer to open [Settings](assets/
 
 - Site access to HTTP, HTTPS and optionally local files lets a small top-level script recognize image documents and receive the menu command. The viewer loads on demand.
 - `contextMenus` provides the image menu. `storage` holds preferences and temporary data images. `webNavigation` detects top-level data images using a data-scheme filter. Chrome may display a browsing history warning. See the [privacy policy](docs/PRIVACY.md).
-- Browser-internal pages, extension stores, sites that suppress the native menu, canvas drawings, CSS backgrounds, expired blob URLs and images with access restrictions may be unavailable. If an exclamation mark appears, check site access and reload.
+- When the in-page viewer cannot start, including on Chrome Web Store and Microsoft Edge Add-ons pages, the image menu tries a separate same-tab viewer for HTTP, HTTPS and data images. Press Esc to go back. Leaving the page may discard unsaved input.
+- Browser-internal pages, sites that suppress the native menu, canvas drawings, CSS backgrounds, expired blob URLs and images with access restrictions may be unavailable. If an exclamation mark appears, check site access and reload.
 - Supported formats follow the browser's image decoder. Animated images retain native playback. SVG is displayed as an image. Very large data URLs may exceed browser navigation or session storage limits. Open a local file instead. Closing the tab or restarting the browser releases temporary data.
 - No server, analytics or remote scripts. Loading an image or its thumbnail may contact the original image host.
 

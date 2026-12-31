@@ -15,6 +15,7 @@
 ### 保留期限和用户控制
 
 - 背景、缩放步长等偏好保存在当前设备的 `chrome.storage.local` 中。可以在设置中恢复默认值，卸载扩展会清除本地存储。
+- 使用图片右键菜单且无法启动页内查看器时，扩展在会话内存中暂存该标签页最近选择的图片地址和随机标识，用于在当前标签页查看图片。关闭标签页时清除。
 - 每个标签页最近一次独立打开的 Data 图片及随机标识暂存在 `chrome.storage.session` 内存中，以便刷新查看页。新图片会替换旧数据。关闭标签页、重新加载或停用扩展、重启浏览器都会清除对应的会话数据。扩展不保存图库。浏览器自己的历史记录和缓存由浏览器单独管理。
 - 可在扩展详情中限制网站及本地文件访问，相应页面的自动查看或右键菜单功能可能因此停用。
 
@@ -33,6 +34,7 @@ ImageViewer displays and transforms images in your browser. It has no account, a
 ### Retention and control
 
 - Preferences such as background and zoom step live in `chrome.storage.local` on this device. Restore defaults in Settings or remove the extension to clear its local storage.
+- When you select an image via the menu and the in-page viewer cannot start, the latest selected image URL and a random identifier are stored in session memory for that tab until it closes.
 - The latest standalone data image per tab and a random identifier are kept in `chrome.storage.session` in memory so the viewer can reload. A new data image replaces it. Closing the tab, reloading or disabling the extension, or restarting the browser clears the corresponding session data. The extension does not save an image library. Browser history and cache are managed separately by the browser.
 - You may restrict site and file access from your browser's extension settings. This can disable automatic viewing or the image menu on those pages.
 

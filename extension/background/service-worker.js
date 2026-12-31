@@ -1,4 +1,4 @@
-const menu = 'view-image';
+import { menu, viewImage } from './menu.js';
 const dataPage = chrome.runtime.getURL('viewer/viewer.html');
 const sessionKey = tabId => 'image:' + tabId;
 
@@ -13,17 +13,6 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 
-async function viewImage(info, tab) {
-  if (info.menuItemId !== menu || !info.srcUrl || tab?.id == null) return;
-  try {
-    await chrome.tabs.sendMessage(tab.id, { type: 'view', src: info.srcUrl }, { frameId: 0 });
-  } catch {
-    // The page may predate installation, or access may be disabled.
-    await chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#b54325' });
-    await chrome.action.setBadgeText({ tabId: tab.id, text: '!' });
-    await chrome.action.setTitle({ tabId: tab.id, title: chrome.i18n.getMessage('refresh') });
-  }
-}
 chrome.contextMenus.onClicked.addListener(viewImage);
 
 chrome.runtime.onMessage.addListener((message, sender) => {
@@ -52,4 +41,4 @@ async function openDataImage({ tabId, frameId, url, documentId, transitionQualif
   }
 }
 chrome.webNavigation.onCommitted.addListener(openDataImage, { url: [{ schemes: ['data'] }] });
-chrome.tabs.onRemoved.addListener(tabId => chrome.storage.session.remove(sessionKey(tabId)));
+chrome.tabs.onRemoved.addListener(tabId => chrome.storage.session.remove([sessionKey(tabId), 'fallback:' + tabId]));

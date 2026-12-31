@@ -14,10 +14,15 @@
     else current = viewer;
   }
 
-  chrome.runtime.onMessage.addListener(message => {
+  chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if (message.type !== 'view') return;
-    if (direct) current?.reset();
-    else show(message.src, true);
+    if (direct) {
+      current?.reset();
+      respond(true);
+      return;
+    }
+    show(message.src, true).then(() => respond(true), () => respond(false));
+    return true;
   });
   if (direct) show(location.href, false);
 })();

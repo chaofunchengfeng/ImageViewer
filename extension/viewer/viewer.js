@@ -47,7 +47,7 @@ function percent(scale) {
   return Number((scale * 100).toFixed(scale < .01 ? 3 : 1)) + '%';
 }
 
-export async function openViewer(src, overlay) {
+export async function openViewer(src, overlay, onExit) {
   const [css, prefs] = await Promise.all([sheet, settings()]);
   const { stage, shadow, dialog, remove } = mount(overlay, css);
   const controller = new AbortController();
@@ -124,7 +124,7 @@ export async function openViewer(src, overlay) {
     }
     if (action === 'close') {
       if (shadow.fullscreenElement) document.exitFullscreen().catch(() => {});
-      else if (overlay) close();
+      else if (overlay) onExit ? onExit() : close();
       return;
     }
     if (action === 'settings') {
