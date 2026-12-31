@@ -1,11 +1,14 @@
 import { defaults, settings, t } from '../shared/settings.js';
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
-document.querySelector('#version').textContent = 'v' + chrome.runtime.getManifest().version;
+document.querySelector('#about').onclick = () => {
+  document.querySelector('#version').textContent = 'v' + chrome.runtime.getManifest().version;
+  document.querySelector('#about-dialog').showModal();
+};
 document.title = t('name') + ' · ' + t('settings');
 for (const item of document.querySelectorAll('[data-t]')) item.textContent = t(item.dataset.t);
 
-const form = document.querySelector('form');
+const form = document.querySelector('main > form');
 const controls = form.elements;
 const status = form.querySelector('[role=status]');
 for (const [key, choices] of Object.entries({

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="options.css">
 </head><body>
 <main>
-<header><img src="../icons/icon48.png" width="48" height="48" alt=""><div><strong data-t="name"></strong><small id="version"></small></div></header>
+<header><img src="../icons/icon48.png" width="48" height="48" alt=""><strong data-t="name"></strong></header>
 <h1 data-t="settings"></h1>
 <form>
 <h2 data-t="appearance"></h2>
@@ -27,7 +27,16 @@
 </form>
 <nav>
 <a href="https://github.com/chaofunchengfeng/ImageViewer" target="_blank" rel="noopener noreferrer" data-t="repository"></a>
-<a href="https://github.com/chaofunchengfeng/ImageViewer/issues" target="_blank" rel="noopener noreferrer" data-t="issues"></a>
+<button type="button" id="about" aria-haspopup="dialog" aria-controls="about-dialog" data-t="about"></button>
 </nav>
+<dialog id="about-dialog" aria-labelledby="about-name">
+  <img src="../icons/icon48.png" width="48" height="48" alt="">
+  <h2 id="about-name" data-t="name"></h2>
+  <p id="version"></p>
+  <form method="dialog">
+    <a href="https://github.com/chaofunchengfeng/ImageViewer/issues" target="_blank" rel="noopener noreferrer" data-t="issues"></a>
+    <button autofocus data-t="close"></button>
+  </form>
+</dialog>
 </main>
 <script type="module" src="options.js"></script></body></html>

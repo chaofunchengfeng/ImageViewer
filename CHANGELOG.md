@@ -2,6 +2,16 @@
 
 [GitHub 仓库](https://github.com/chaofunchengfeng/ImageViewer)
 
+## 1.1.0
+
+- 点击设置页底部的“关于”可查看版本号并反馈问题。
+- 在 Chrome 应用商店、Edge 加载项商店等受限页面，若无法启动页内查看器，右键查看图片时会尝试在当前标签页打开独立查看器。按 Esc 可返回原网页。
+
+### English
+
+- Select About at the bottom of Settings to check the version or report an issue.
+- When the in-page viewer cannot start on restricted sites such as the Chrome Web Store or Microsoft Edge Add-ons, the image context menu now tries a standalone viewer in the same tab. Press Esc to return to the original page.
+
 ## 1.0.1
 
 - 设置页自动读取扩展清单中的版本号。

@@ -148,5 +148,8 @@
   },
   "issues": {
     "message": "Report an issue"
+  },
+  "about": {
+    "message": "About"
   }
 }

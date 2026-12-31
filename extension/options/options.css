@@ -3,7 +3,7 @@ body { margin: 0; }
 main { max-width: 630px; margin: 6vh auto; padding: 0 22px; }
 header, label, footer, div { display: flex; align-items: center; gap: 14px; }
 header { font-size: 18px; }
-small, footer, p, output { color: #abb5c8; font-size: 13px; }
+footer, p, output { color: #abb5c8; font-size: 13px; }
 h1 { font-size: 32px; font-weight: 600; margin: 24px 0; }
 h2 { color: #acccff; font-size: 14px; font-weight: 600; margin: 23px 0 9px; }
 section { padding: 0 20px; background: #20232b; border-radius: 16px; border: 1px solid #ffffff14; }
@@ -27,8 +27,14 @@ output { min-width: 32px; font-variant-numeric: tabular-nums; }
 footer { margin-top: 24px; }
 p { text-align: center; margin: 18px 0 6px; }
 nav { display: flex; justify-content: center; gap: 18px; font-size: 14px; }
-nav a { color: #acccff; text-decoration: none; }
-nav a:hover, nav a:focus-visible { text-decoration: underline; }
+#about, #about:hover { background: none; border: 0; padding: 0; font: inherit; }
+dialog { width: min(300px, 75vw); padding: 28px; text-align: center; color: inherit; background: #20232b; border: 1px solid #ffffff25; border-radius: 16px; }
+dialog::backdrop { background: #0009; }
+dialog h2 { margin: 10px 0 0; color: inherit; font-size: 20px; }
+dialog p { margin: 4px 0 22px; font-size: 15px; }
+dialog form { display: flex; align-items: center; justify-content: space-evenly; }
+#about, dialog a, nav a { color: #acccff; text-decoration: none; }
+a:hover, a:focus-visible, #about:hover, #about:focus-visible { text-decoration: underline; }
 nav a[data-t="repository"] { display: inline-flex; align-items: center; gap: 6px; }
 nav a[data-t="repository"]::before {
   content: "";

@@ -176,14 +176,25 @@ try {
   await page.reload();
   await page.waitForSelector('select[name=toolbar] option',{state:'attached'});
   assert.equal(await page.locator('input[name=minimap]').isChecked(),false);
-  await page.locator('button').click();
+  await page.locator('[data-t=restore]').click();
   await pause(150);
   await page.reload();
   await page.waitForSelector('select[name=toolbar] option',{state:'attached'});
-  assert.deepEqual(await page.locator('nav a').evaluateAll(links => links.map(a => a.href)),
+  assert.deepEqual(await page.locator('nav a, dialog a').evaluateAll(links => links.map(a => a.href)),
     ['https://github.com/chaofunchengfeng/ImageViewer', 'https://github.com/chaofunchengfeng/ImageViewer/issues']);
-  assert.equal(await page.locator('#version').textContent(), 'v' + JSON.parse(readFileSync(path.join(ext, 'manifest.json'), 'utf8')).version);
+  const version = page.locator('#version');
+  const about = page.locator('nav #about');
+  assert.ok(await version.isHidden());
   await capture('settings');
+  await about.click();
+  assert.ok(await page.locator('dialog a[data-t=issues]').isVisible());
+  assert.ok(await version.isVisible());
+  assert.equal(await version.textContent(), 'v' + JSON.parse(readFileSync(path.join(ext, 'manifest.json'), 'utf8')).version);
+  await key('Escape');
+  assert.ok(await version.isHidden());
+  await about.click();
+  await page.locator('dialog button').click();
+  assert.ok(await version.isHidden());
   assert.equal(await page.locator('input[name=minimap]').isChecked(),true);
   assert.deepEqual(errors,[]);
   console.log('Settings persistence and reset OK');

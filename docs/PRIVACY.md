@@ -1,6 +1,6 @@
 # 图片查看器隐私政策 · ImageViewer privacy policy
 
-版本 1.0.1 · chaofunchengfeng · [GitHub](https://github.com/chaofunchengfeng/ImageViewer)
+chaofunchengfeng · [GitHub](https://github.com/chaofunchengfeng/ImageViewer)
 
 ## 简体中文
 
